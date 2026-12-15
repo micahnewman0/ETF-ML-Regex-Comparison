@@ -11,6 +11,8 @@ regex_Data = pd.read_csv(regex_File)
 
 cluster_File = "ETF_KMeans_Clustering.csv"
 cluster_Data = pd.read_csv(cluster_File)
+#Fixes bug where columns are not aligned properly due to the index being set to the first column
+cluster_Data = cluster_Data.set_index("Ticker").loc[regex_Data["Ticker"]].reset_index()
 
 only_Clusters = []
 only_Category1 = []
